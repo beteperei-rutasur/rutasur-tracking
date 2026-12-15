@@ -18,7 +18,7 @@ def health():
 
 @app.get("/envios/{codigo}")
 def consultar_envio(codigo: str):
-    envio = ENVIOS.get(codigo)
+    envio = ENVIOS.get(codigo.strip().upper())
     if envio is None:
         raise HTTPException(status_code=404, detail="Not Found")
     return envio
