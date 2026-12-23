@@ -41,3 +41,9 @@ def test_motivo_se_ignora_en_estados_que_no_son_incidencia():
     respuesta = cliente.post("/envios/LIM-48213/eventos", json={"estado": "En almacén", "motivo": "x"})
     assert respuesta.status_code == 201
     assert "motivo" not in respuesta.json()["historial"][-1]
+
+
+def test_motivo_de_la_incidencia_se_guarda_sin_espacios_sobrantes():
+    cliente.post("/envios/AQP-10577/eventos", json={"estado": "Incidencia", "motivo": "  Dirección errada  "})
+    envio = cliente.get("/envios/AQP-10577").json()
+    assert envio["historial"][-1]["motivo"] == "Dirección errada"
