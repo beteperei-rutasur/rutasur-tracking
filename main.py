@@ -7,12 +7,10 @@ from pathlib import Path
 from typing import Literal, Optional
 
 from fastapi import FastAPI, HTTPException
-from fastapi.responses import FileResponse
 from pydantic import BaseModel, model_validator
 
 app = FastAPI(title="RutaSur Tracking")
 
-RUTA_PAGINA = Path(__file__).parent / "static" / "index.html"
 RUTA_DATOS = Path(__file__).parent / "datos" / "envios.json"
 ENVIOS = json.loads(RUTA_DATOS.read_text(encoding="utf-8"))
 
@@ -40,11 +38,6 @@ class Evento(BaseModel):
         if self.estado == "Incidencia" and not self.motivo:
             raise ValueError("Debes indicar el motivo de la incidencia.")
         return self
-
-
-@app.get("/", include_in_schema=False)
-def pagina_de_seguimiento():
-    return FileResponse(RUTA_PAGINA, media_type="text/html")
 
 
 @app.get("/health")
