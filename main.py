@@ -4,10 +4,10 @@ import json
 import re
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
-from typing import Literal
+from typing import Literal, Optional
 
 from fastapi import FastAPI, HTTPException
-from pydantic import BaseModel
+from pydantic import BaseModel, model_validator
 
 app = FastAPI(title="RutaSur Tracking")
 
@@ -29,6 +29,15 @@ TRANSICIONES = {
 
 class Evento(BaseModel):
     estado: Literal["Registrado", "En almacén", "En ruta", "Entregado", "Incidencia"]
+    motivo: Optional[str] = None
+
+    @model_validator(mode="after")
+    def exigir_motivo_en_incidencia(self):
+        if self.motivo is not None:
+            self.motivo = self.motivo.strip()
+        if self.estado == "Incidencia" and not self.motivo:
+            raise ValueError("Debes indicar el motivo de la incidencia.")
+        return self
 
 
 @app.get("/health")
@@ -58,6 +67,8 @@ def registrar_evento(codigo: str, evento: Evento):
         mensaje = f"No se puede pasar de {envio['estado']} a {evento.estado}."
         raise HTTPException(status_code=409, detail=mensaje)
     nuevo_evento = {"estado": evento.estado, "fecha": datetime.now(HORA_PERU).isoformat(timespec="seconds")}
+    if evento.estado == "Incidencia":
+        nuevo_evento["motivo"] = evento.motivo
     envio["historial"].append(nuevo_evento)
     envio["estado"] = evento.estado
     return envio

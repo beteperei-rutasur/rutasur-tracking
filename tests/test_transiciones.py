@@ -12,7 +12,7 @@ def test_envio_entregado_no_vuelve_a_en_ruta():
 
 
 def test_incidencia_reprogramada_vuelve_a_en_ruta():
-    incidencia = cliente.post("/envios/AQP-10577/eventos", json={"estado": "Incidencia"})
+    incidencia = cliente.post("/envios/AQP-10577/eventos", json={"estado": "Incidencia", "motivo": "Cliente ausente"})
     assert incidencia.status_code == 201
     respuesta = cliente.post("/envios/AQP-10577/eventos", json={"estado": "En ruta"})
     assert respuesta.status_code == 201
