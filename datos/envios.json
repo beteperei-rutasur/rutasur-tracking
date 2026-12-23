@@ -3,6 +3,8 @@
     "codigo": "LIM-48213",
     "estado": "Registrado",
     "distrito": "Miraflores",
+    "ubicacion": "Oficina de origen, Lima",
+    "fecha_estimada": "2026-12-11",
     "historial": [
       {"estado": "Registrado", "fecha": "2026-12-09T09:15:00-05:00"}
     ]
@@ -11,6 +13,8 @@
     "codigo": "LIM-50112",
     "estado": "En almacén",
     "distrito": "San Juan de Lurigancho",
+    "ubicacion": "Almacén Lima",
+    "fecha_estimada": "2026-12-10",
     "historial": [
       {"estado": "Registrado", "fecha": "2026-12-08T16:40:00-05:00"},
       {"estado": "En almacén", "fecha": "2026-12-09T07:05:00-05:00"}
@@ -20,6 +24,8 @@
     "codigo": "AQP-10577",
     "estado": "En ruta",
     "distrito": "Cayma",
+    "ubicacion": "En ruta hacia Cayma",
+    "fecha_estimada": "2026-12-10",
     "historial": [
       {"estado": "Registrado", "fecha": "2026-12-07T11:20:00-05:00"},
       {"estado": "En almacén", "fecha": "2026-12-08T08:00:00-05:00"},
@@ -30,6 +36,8 @@
     "codigo": "TRU-20931",
     "estado": "Entregado",
     "distrito": "Víctor Larco Herrera",
+    "ubicacion": "Víctor Larco Herrera",
+    "fecha_estimada": "2026-12-07",
     "historial": [
       {"estado": "Registrado", "fecha": "2026-12-05T10:00:00-05:00"},
       {"estado": "En almacén", "fecha": "2026-12-06T09:10:00-05:00"},
