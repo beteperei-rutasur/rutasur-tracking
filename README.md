@@ -13,12 +13,27 @@ Los envíos de ejemplo están en `datos/envios.json`. Los códigos tienen el for
 
 El backlog está en Jira, en el espacio **RutaSur Tracking** (clave `RST`). Lo que falta (registro de eventos, validaciones, mensajes en español) son historias del Sprint 1.
 
+## Funciones disponibles
+
+- **RST-2** Mensaje claro cuando el código de envío no existe (404) o tiene formato inválido (400).
+- **RTS-4** Registrar un cambio de estado del envío desde el almacén (`POST /envios/{codigo}/eventos`).
+- **RTS-5** Registrar el motivo de una incidencia de entrega (obligatorio al pasar a Incidencia).
+- **RTS-6** Validar las transiciones de estado (por ejemplo, un envío Entregado no vuelve a En ruta).
+- **RTS-7** Página web de seguimiento (`GET /`) para consultar el estado, la última ubicación y la fecha estimada de entrega.
+- **RTS-14** Configurar el CI con GitHub Actions.
+
 ## Cómo trabajamos (GitHub Flow)
 
 1. Cada cambio sale de `main` en una rama con la clave de Jira en MAYÚSCULAS: `RST-4-registrar-evento`.
 2. Cada commit empieza con la clave: `RST-4 Agrega POST /envios/{codigo}/eventos`.
 3. El cambio entra a `main` solo por un pull request con la clave en el título (`RST-4 Registrar un cambio de estado del envío`), revisado y aprobado por otra persona del equipo.
 4. Después del merge, se borra la rama.
+
+## Convenciones
+
+Las convenciones del equipo (workflow del tablero, Definition of Done, nombres de ramas, commits y PR, backlog) están en [docs/acuerdos-de-trabajo.md](docs/acuerdos-de-trabajo.md).
+
+Tests: se ejecutan en cada PR con GitHub Actions (workflow CI, job tests).
 
 ## Cómo correrlo en tu equipo (opcional)
 
