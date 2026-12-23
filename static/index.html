@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Seguimiento de envíos | RutaSur Courier</title>
+  <style>
+    body { font-family: system-ui, sans-serif; max-width: 32rem; margin: 3rem auto; padding: 0 1rem; color: #1f2933; }
+    h1 { font-size: 1.5rem; }
+    form { display: flex; gap: .5rem; }
+    input { flex: 1; padding: .6rem; font-size: 1rem; border: 1px solid #9aa5b1; border-radius: 4px; }
+    button { padding: .6rem 1rem; font-size: 1rem; border: 0; border-radius: 4px; background: #0b6bcb; color: #fff; cursor: pointer; }
+    #error { margin-top: 1rem; padding: .75rem; background: #fdecea; border: 1px solid #f5b5ae; border-radius: 4px; color: #8a1c10; }
+    #resultado { margin-top: 1rem; padding: .75rem 1rem; border: 1px solid #cbd2d9; border-radius: 4px; }
+    dt { font-weight: 600; margin-top: .5rem; }
+    dd { margin: 0; }
+  </style>
+</head>
+<body>
+  <h1>Consulta tu envío</h1>
+  <form id="formulario">
+    <input id="codigo" name="codigo" type="text" placeholder="Ej. LIM-48213" aria-label="Código de seguimiento" autocomplete="off" required>
+    <button type="submit">Consultar</button>
+  </form>
+  <p id="error" role="alert" hidden></p>
+  <dl id="resultado" hidden>
+    <dt>Estado actual</dt><dd id="estado"></dd>
+    <dt>Última ubicación</dt><dd id="ubicacion"></dd>
+    <dt>Fecha estimada de entrega</dt><dd id="fecha"></dd>
+  </dl>
+  <script>
+    const MENSAJE_ERROR = "No encontramos un envío con ese código. Verifica el código e inténtalo de nuevo";
+    const formulario = document.getElementById("formulario");
+    const campo = document.getElementById("codigo");
+    const error = document.getElementById("error");
+    const resultado = document.getElementById("resultado");
+
+    formulario.addEventListener("submit", async (evento) => {
+      evento.preventDefault();
+      error.hidden = true;
+      resultado.hidden = true;
+      const codigo = campo.value.trim();
+      try {
+        const respuesta = await fetch("/envios/" + encodeURIComponent(codigo));
+        if (!respuesta.ok) throw new Error("no encontrado");
+        const envio = await respuesta.json();
+        document.getElementById("estado").textContent = envio.estado;
+        document.getElementById("ubicacion").textContent = envio.ubicacion;
+        document.getElementById("fecha").textContent = envio.fecha_estimada;
+        resultado.hidden = false;
+      } catch (e) {
+        error.textContent = MENSAJE_ERROR;
+        error.hidden = false;
+      }
+    });
+  </script>
+</body>
+</html>
