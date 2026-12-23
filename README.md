@@ -7,11 +7,13 @@ API de rastreo de envíos de **RutaSur Courier**, operador logístico de última
 | Método y ruta | Qué devuelve |
 |---|---|
 | `GET /health` | `{"estado": "ok"}` si la API está arriba |
-| `GET /envios/{codigo}` | El envío con su estado actual, su distrito de destino y su historial |
+| `GET /` | La página web de seguimiento: campo de código y botón "Consultar" |
+| `GET /envios/{codigo}` | El envío con su estado actual, su distrito de destino, su última ubicación, su fecha estimada de entrega y su historial. El código no distingue mayúsculas de minúsculas. Responde 400 si el formato es inválido y 404 si no existe |
+| `POST /envios/{codigo}/eventos` | Registra un cambio de estado y lo agrega al historial con fecha y hora. Si el estado es `Incidencia`, exige el campo `motivo`. Responde 201, 404 si el envío no existe, 409 si la transición no es válida y 422 si falta el motivo |
 
 Los envíos de ejemplo están en `datos/envios.json`. Los códigos tienen el formato `LIM-48213`, `AQP-10577` o `TRU-20931` (prefijo de ciudad, guion y 5 dígitos). Estados: Registrado → En almacén → En ruta → Entregado, o Incidencia.
 
-El backlog está en Jira, en el espacio **RutaSur Tracking** (clave `RST`). Lo que falta (registro de eventos, validaciones, mensajes en español) son historias del Sprint 1.
+El backlog está en Jira, en el espacio **RutaSur Tracking** (clave `RTS`). Las historias terminadas están en [Funciones disponibles](#funciones-disponibles); el resto del trabajo pendiente se prioriza en el backlog.
 
 ## Funciones disponibles
 
